@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events | CampusEvents</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="events">
+<header id="site-header"></header>
+<main class="container">
+  <div class="page-head"><h1>Events</h1><p class="muted">Choose an event to see the details and register.</p></div>
+  <div class="toolbar">
+    <div class="tabs" role="group" aria-label="Show events">
+      <button type="button" data-status="upcoming" aria-pressed="true">Upcoming</button>
+      <button type="button" data-status="completed" aria-pressed="false">Past</button>
+      <button type="button" data-status="all" aria-pressed="false">All</button>
+    </div>
+    <input class="input" id="search" type="search" placeholder="Search by event or venue" aria-label="Search events" style="max-width:320px">
+  </div>
+  <div id="eventGrid" class="grid"></div>
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/common.js"></script>
+<script src="/js/events.js"></script>
+</body>
+</html>

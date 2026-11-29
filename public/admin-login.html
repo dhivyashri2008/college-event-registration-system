@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin login | CampusEvents</title>
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="admin-login">
+  <div class="card">
+    <a class="brand" href="/" style="margin-bottom:1.25rem"><img class="brand-mark" src="/images/favicon.svg" alt="">CampusEvents</a>
+    <h1 style="font-size:1.7rem">Admin login</h1>
+    <p class="muted">Sign in to manage events and registrations.</p>
+    <div id="loginAlert"></div>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="username">Username</label>
+        <input class="input" id="username" name="username" autocomplete="username" autofocus><div class="field-error"></div></div>
+      <div class="field"><label for="password">Password</label>
+        <input class="input" id="password" name="password" type="password" autocomplete="current-password"><div class="field-error"></div></div>
+      <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Log in</button>
+    </form>
+    <p style="margin:1.25rem 0 0;font-size:.9rem"><a href="/">Back to the student site</a></p>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/admin-login.js"></script>
+</body>
+</html>
