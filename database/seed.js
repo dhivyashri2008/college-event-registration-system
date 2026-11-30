@@ -44,7 +44,7 @@ function seedAdmin() {
   if (n > 0) return;
   const bcrypt = require('bcryptjs');
   const username = process.env.ADMIN_USERNAME || 'admin';
-  const password = process.env.ADMIN_PASSWORD || 'dhivya@2008';
+  const password = process.env.ADMIN_PASSWORD ;
   db.prepare('INSERT INTO admins (username, password_hash) VALUES (?, ?)')
     .run(username, bcrypt.hashSync(password, 10));
   console.log(`First admin account created: "${username}"`);
