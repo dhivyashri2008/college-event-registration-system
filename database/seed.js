@@ -40,16 +40,43 @@ function seedEvents() {
 }
 
 function seedAdmin() {
-  const { n } = db.prepare('SELECT COUNT(*) AS n FROM admins').get();
-  if (n > 0) return;
   const bcrypt = require('bcryptjs');
+
   const username = process.env.ADMIN_USERNAME || 'admin';
-  const password = process.env.ADMIN_PASSWORD ;
-  db.prepare('INSERT INTO admins (username, password_hash) VALUES (?, ?)')
-    .run(username, bcrypt.hashSync(password, 10));
-  console.log(`First admin account created: "${username}"`);
-  if (!process.env.ADMIN_PASSWORD) {
-    console.warn('WARNING: ADMIN_PASSWORD is not set, using the demo password. Create a .env file (see .env.example).');
+  const password = process.env.ADMIN_PASSWORD;
+
+  if (!password) {
+    throw new Error('ADMIN_PASSWORD environment variable is required.');
+  }
+
+  const passwordHash = bcrypt.hashSync(password, 10);
+
+  const existing = db.prepare(
+    'SELECT id FROM admins WHERE username = ?'
+  ).get(username);
+
+  if (existing) {
+    db.prepare(
+      'UPDATE admins SET password_hash = ? WHERE id = ?'
+    ).run(passwordHash, existing.id);
+
+    console.log(`Admin password updated: "${username}"`);
+  } else {
+    const firstAdmin = db.prepare(
+      'SELECT id FROM admins ORDER BY id LIMIT 1'
+    ).get();
+
+    if (firstAdmin) {
+      db.prepare(
+        'UPDATE admins SET username = ?, password_hash = ? WHERE id = ?'
+      ).run(username, passwordHash, firstAdmin.id);
+    } else {
+      db.prepare(
+        'INSERT INTO admins (username, password_hash) VALUES (?, ?)'
+      ).run(username, passwordHash);
+    }
+
+    console.log(`Admin account initialized: "${username}"`);
   }
 }
 
